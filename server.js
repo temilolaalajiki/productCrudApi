@@ -82,7 +82,7 @@ app.delete('/products/:id', (req, res) => {
 // Unknown routes
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
-// Error
+// Errors such as malformed JSON
 app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: err.status ? 'Invalid request body' : 'Server error' });
 });
